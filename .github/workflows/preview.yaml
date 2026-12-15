@@ -3,13 +3,23 @@ on:
   pull_request:
     branches:
       - main
-
-concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: false
+    types:
+      - opened
+      - reopened
+      - synchronize
+      - labeled
 
 jobs:
   preview:
+    # Only for pull requests with the "preview" label. Adding any other label
+    # to a pull request that has it doesn't deploy again.
+    if: >-
+      contains(github.event.pull_request.labels.*.name, 'preview') &&
+      (github.event.action != 'labeled' || github.event.label.name == 'preview')
+    # On the job, so a run that skips it doesn't replace a run that waits.
+    concurrency:
+      group: ${{ github.workflow }}-${{ github.ref }}
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     steps:
       - name: Context
