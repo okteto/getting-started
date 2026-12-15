@@ -15,5 +15,5 @@ This is a representation of Kube Movies running in an application environment:
 
 ![Kube Movies architecture](images/deploy-movies-app.png)
 
-Follow this guide to deploy [Kube Movies to Okteto](https://www.okteto.com/docs/get-started/deploy-your-app/).
+Follow this guide to deploy [Kube Movies to Okteto](https://www.okteto.com/docs/get-started/quickstart/).
 
