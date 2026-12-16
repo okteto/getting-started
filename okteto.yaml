@@ -15,6 +15,24 @@ deploy:
           --set frontend.image=${OKTETO_BUILD_FRONTEND_IMAGE}
 
 test:
+  api:
+    image: node:26.14.0-trixie-slim
+    context: api
+    caches:
+      - /root/.npm
+    commands:
+      - npm ci
+      - npm test
+
+  frontend:
+    image: node:26.14.0-trixie-slim
+    context: frontend
+    caches:
+      - /root/.npm
+    commands:
+      - npm ci
+      - npm test
+
   e2e:
     image: mcr.microsoft.com/playwright:v1.65.1-noble
     context: e2e
