@@ -120,12 +120,16 @@ Fix the cause and go back to step 1.
 okteto test --namespace <namespace>
 ```
 
-This runs the `e2e` test of the `test` section of `okteto.yaml`: Playwright against the public
-endpoint of the deployed app. Reports are written to `e2e/playwright-report/` and
-`e2e/test-results/`.
+This runs the tests of the `test` section of `okteto.yaml`:
 
-The unit tests of `frontend` (Vitest) and `api` (Jest) aren't in the Okteto Manifest: when you
-change one of those folders, run `npm ci && npm test` in it too.
+- `api`: the unit tests of the API (Jest), in a Node.js container.
+- `e2e`: Playwright against the public endpoint of the deployed app. Reports are written to
+  `e2e/playwright-report/` and `e2e/test-results/`.
+
+To run only one of them, pass its name: `okteto test api --namespace <namespace>`.
+
+The unit tests of `frontend` (Vitest) aren't in the Okteto Manifest: when you change that folder,
+run `npm ci && npm test` in it too.
 
 If a test fails, read the output and the Playwright report, fix the root cause, and go back to
 step 1. Never disable, skip, or weaken a test to make it pass unless the user explicitly asks for
@@ -144,7 +148,7 @@ gh pr create --base main --label preview --title "<summary>" --body "<what chang
 ```
 
 Every pull request must have the `preview` label: CI deploys a preview environment and runs the
-`e2e` test only for pull requests that have it. If the pull request already exists without the
+tests only for pull requests that have it. If the pull request already exists without the
 label, add it with `gh pr edit <number> --add-label preview`.
 
 Stage the files you changed by name; never use `git add -A` or `git add .`. The working tree can
@@ -166,4 +170,4 @@ opening another PR. Never push to `main` directly or merge the PR.
   its volumes, and `okteto namespace delete <namespace>` deletes everything, so confirm with the
   user before running either.
 - CI (`.github/workflows/preview.yaml`) deploys a preview environment named `pr-<number>` for each
-  pull request with the `preview` label and runs the `e2e` test against it.
+  pull request with the `preview` label and runs the tests against it.
