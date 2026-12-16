@@ -140,8 +140,12 @@ git checkout -b <short-descriptive-branch>   # if still on main
 git add <changed files>
 git commit -m "<summary>"
 git push -u origin HEAD
-gh pr create --base main --title "<summary>" --body "<what changed and how it was verified>"
+gh pr create --base main --label preview --title "<summary>" --body "<what changed and how it was verified>"
 ```
+
+Every pull request must have the `preview` label: CI deploys a preview environment and runs the
+`e2e` test only for pull requests that have it. If the pull request already exists without the
+label, add it with `gh pr edit <number> --add-label preview`.
 
 Stage the files you changed by name; never use `git add -A` or `git add .`. The working tree can
 contain untracked local files (for example Kubernetes dumps with tokens) that must not be
