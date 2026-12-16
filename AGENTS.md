@@ -123,13 +123,11 @@ okteto test --namespace <namespace>
 This runs the tests of the `test` section of `okteto.yaml`:
 
 - `api`: the unit tests of the API (Jest), in a Node.js container.
+- `frontend`: the unit tests of the frontend (Vitest), in a Node.js container.
 - `e2e`: Playwright against the public endpoint of the deployed app. Reports are written to
   `e2e/playwright-report/` and `e2e/test-results/`.
 
 To run only one of them, pass its name: `okteto test api --namespace <namespace>`.
-
-The unit tests of `frontend` (Vitest) aren't in the Okteto Manifest: when you change that folder,
-run `npm ci && npm test` in it too.
 
 If a test fails, read the output and the Playwright report, fix the root cause, and go back to
 step 1. Never disable, skip, or weaken a test to make it pass unless the user explicitly asks for
