@@ -1,22 +1,23 @@
-@import url("https://fonts.googleapis.com/css?family=Oswald:500");
+@import url("https://fonts.googleapis.com/css2?family=Oswald:wght@500&family=Poppins:wght@300;400;700");
 
 body {
   --app-background-color: #141414;
   --app-horizontal-margin: 65px;
   --app-title-font: 'Oswald', serif;
-  --app-normal-font: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --app-normal-font: 'Poppins', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --app-text-color: #f5e9d3;
   background: var(--app-background-color);
-  color: #ffffff;
+  color: var(--app-text-color);
   font-family: var(--app-normal-font);
 }
 
 .App {
   font-family: var(--app-normal-font);
-  font-size: 16px;
+  font-size: 17px;
 }
 
 .App h2, .App .TitleList .Title {
-  font-size: 22px;
+  font-size: 24px;
   font-weight: normal;
   line-height: 1.4;
   margin-bottom: .5em;
@@ -94,7 +95,7 @@ body {
 .App .UserProfile .User .name {
   align-items: center;
   display: flex;
-  font-size: 16px;
+  font-size: 17px;
   font-weight: 300;
 }
 
@@ -203,16 +204,16 @@ body {
 }
 
 .App .Item .ItemContainer .overlay .title {
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 400;
 }
 
 .App .Item .ItemContainer .overlay .rating {
-  font-size: 12px;
+  font-size: 13px;
 }
 
 .App .Item .ItemContainer .overlay .plot {
-  font-size: 14px;
+  font-size: 15px;
   margin-top: 100px;
   font-weight: 300;
   line-height: 1.6;
