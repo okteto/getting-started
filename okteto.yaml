@@ -6,7 +6,7 @@ build:
     context: frontend
 
 deploy:
-  image: alpine/helm:4.3.2
+  image: alpine/helm:4.3.3
   commands:
     - name: Helm Install
       command: |
@@ -16,7 +16,7 @@ deploy:
 
 test:
   api:
-    image: node:26.14.0-trixie-slim
+    image: node:26.15.1-trixie-slim
     context: api
     caches:
       - /root/.npm
@@ -25,7 +25,7 @@ test:
       - npm test
 
   frontend:
-    image: node:26.14.0-trixie-slim
+    image: node:26.15.1-trixie-slim
     context: frontend
     caches:
       - /root/.npm
